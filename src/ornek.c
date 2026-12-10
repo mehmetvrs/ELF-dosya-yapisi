@@ -17,7 +17,7 @@ const int SURUM_NO = 1;
 int baslangic_sayaci = 42;
 int aktif_durum = 1;
 
-/* 3. İlk değer atanmamış global dizi -> .bss bölümüne yerleşir (diskte yer kaplamaz, NOBITS) */
+/* 3. İlk değer atanmamış global dizi -> .bss bölümüne yerleşir */
 int veri_tamponu[64];
 
 /* 4. Fonksiyon kodları (makine buyrukları) -> .text bölümüne yerleşir */
@@ -25,7 +25,7 @@ int kare_hesapla(int deger) {
     return deger * deger;
 }
 
-int main(void) {
+int main() {
     int sonuc = kare_hesapla(baslangic_sayaci);
     veri_tamponu[0] = sonuc;
 
